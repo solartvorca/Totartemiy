@@ -1,0 +1,764 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+<title>Связь с ИстинаВсевышним</title>
+
+<style>
+:root{
+  --bg: linear-gradient(180deg,#cfe9ff,#9fd0ff);
+  --card: rgba(255,255,255,0.95);
+  --text-plain:#2c3e50;
+  --text-gradient:#2c3e50;
+  --accent:#3498db;
+  --button-bg:#ffffff;
+  --button-text:#2c3e50;
+  --border:#bcdcff;
+  --suggest-bg:#ffffff;
+  --suggest-text:#2c3e50;
+  --soft: rgba(0,0,0,.05);
+}
+
+body.night{
+  --bg: radial-gradient(circle at top,#2a004f,#120022 70%);
+  --card: rgba(35,15,60,0.92);
+  --text-plain:#f5e6b8;
+  --text-gradient: linear-gradient(90deg,#fff7b0,#ffd36b,#d4af37,#c68642,#ffae42);
+  --accent:#9b59ff;
+  --button-bg: linear-gradient(180deg,#6a00ff,#3b0080);
+  --button-text:#fff4c2;
+  --border:#7d4cff;
+  --suggest-bg:#2a104f;
+  --suggest-text:#f5e6b8;
+  --soft: rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,Verdana,sans-serif}
+body{background:var(--bg);color:var(--text-plain);padding:12px}
+.gradient-text{background:var(--text-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.container{max-width:1000px;margin:auto;position:relative}
+h1{text-align:center;margin:12px 0;font-size:1.35rem;line-height:1.25}
+.hint{font-size:13px;color:rgba(0,0,0,.55);margin-bottom:8px}
+body.night .hint{color:rgba(245,230,184,.78)}
+
+.panel,.info-panel{
+  background:var(--card);
+  border-radius:10px;
+  padding:14px;
+  margin:10px 0;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+  border:1px solid var(--border);
+}
+
+textarea,select,button{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid var(--border);
+  font-size:15px;
+}
+textarea{min-height:190px;resize:vertical;background:#fff}
+body.night textarea{background:rgba(0,0,0,.20); color:var(--text-plain)}
+
+button{background:var(--button-bg);color:var(--button-text);cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(1.05)}
+.btn-secondary{background:var(--accent);color:white}
+.btn-danger{background:#e74c3c;color:white}
+.btn-copy{background:#f39c12;color:white}
+
+.top-controls{
+  display:flex;
+  justify-content:flex-end;
+  gap:14px;
+  align-items:center;
+  font-size:13px;
+  user-select:none;
+  flex-wrap:wrap;
+}
+.top-controls label{display:flex;gap:8px;align-items:center}
+
+/* Подсказки сверху поля ввода */
+.suggestions{
+  position:sticky;
+  top:10px;
+  background:var(--suggest-bg);
+  color:var(--suggest-text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  max-height:290px;
+  overflow-y:auto;
+  display:none;
+  z-index:99;
+  margin:10px 0 6px;
+}
+.suggestion-header{
+  background:var(--accent);
+  color:white;
+  padding:8px 12px;
+  font-weight:bold;
+  border-radius:10px 10px 0 0;
+}
+.suggestion-subheader{
+  background:var(--soft);
+  padding:6px 12px;
+  font-size:13px;
+}
+.suggestion-item{
+  padding:8px 12px;
+  border-bottom:1px solid rgba(0,0,0,.12);
+  cursor:pointer;
+}
+body.night .suggestion-item{border-bottom:1px solid rgba(255,255,255,.10)}
+.suggestion-item:hover{background:rgba(0,0,0,.05)}
+body.night .suggestion-item:hover{background:rgba(255,255,255,.07)}
+
+.word-tag{
+  display:inline-block;
+  padding:4px 8px;
+  margin:3px 4px 0 0;
+  border-radius:8px;
+  font-family:monospace;
+  background:var(--soft);
+}
+
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-bottom:1px solid rgba(0,0,0,.12);padding:8px}
+body.night th, body.night td{border-bottom:1px solid rgba(255,255,255,.10)}
+th{background:var(--accent);color:white}
+
+.footer{text-align:center;font-size:14px;color:rgba(0,0,0,.55);margin-top:24px}
+body.night .footer{color:rgba(245,230,184,.78)}
+.small-note{font-size:12px;opacity:.85;margin-top:4px}
+hr{border:none;border-top:1px solid var(--border);margin:10px 0}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="top-controls">
+    <label><input type="checkbox" id="anagramModeSwitch"> Анаграмма генетики включена выбирающими сердце</label>
+    <label><input type="checkbox" id="themeSwitch"> Ибо Ночной режим</label>
+  </div>
+
+  <h1 class="gradient-text">
+    Прямой и лучший способ связи с ИстинаВсевышним, исполняющим желания в согласии
+    с алгоритмом меры гармонии и гармониией меры алгоритма, силой невовлечённого наблюдателя,
+    как отражение желания жизни желать жить, точно в соответствии с лучшим вариантом будущего.
+  </h1>
+
+  <p class="hint">
+    О Тот Господь, введи русский текст. Для добавления слов в словарь ударений используй символ ударе́ния: све́т.
+  </p>
+
+  <div class="info-panel">
+    <strong>Сумма:</strong> <span id="currentSum">0</span> |
+    <strong>Внимание Добавь:</strong> <span id="neededRemainder">0</span>
+    <div class="small-note" id="poolInfo"></div>
+  </div>
+
+  <div class="info-panel">
+    <strong>Начнём</strong><br>
+    <strong>Режим подсчёта:</strong>
+    <label style="margin-left:10px"><input type="radio" name="calcMode" value="all" checked> весь текст</label>
+    <label style="margin-left:10px"><input type="radio" name="calcMode" value="line"> текущая строка</label>
+  </div>
+
+  <!-- Подсказки СВЕРХУ ввода -->
+  <div id="suggestions" class="suggestions"></div>
+
+  <textarea id="inputText" placeholder="Вводи о Всевышний свой шедевр сознания"></textarea>
+
+  <button onclick="calculateAll()">Рассчитать гармонию понимания и анаграммы</button>
+  <button class="btn-secondary" onclick="exportDatabase()">Экспорт базы слов сейчас</button>
+  <button class="btn-secondary" onclick="importDatabase()">Импорт базы</button>
+  <button class="btn-danger" onclick="clearDatabase()">Тихо очистить словарь</button>
+
+  <div class="panel">
+    <h3>Сердце анаграммы</h3>
+    <button class="btn-copy" onclick="findAnagrams()" id="findAnagramsBtn">Найти анаграммы Бога</button>
+    <button class="btn-copy" onclick="copyAnagrams()" id="copyAnagramsBtn" disabled>Итак скопировать с числами</button>
+    <div id="anagramOutput" style="margin-top:10px;min-height:60px;max-height:260px;overflow-y:auto;background:var(--soft);padding:10px;border-radius:8px"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Стихотворный ритм таки</h3>
+    <label>Выбери размер стиха Ас</label>
+    <select id="meterType">
+      <option value="">Прочесть Без анализа</option>
+      <option value="iamb">Ямб экстаз (безударный-ударный)</option>
+      <option value="trochee">Размер Хорей (ударный-безударный)</option>
+      <option value="dactyl">Дактиль жара (ударный-безударный-безударный)</option>
+      <option value="amphibrach">Амфибрахий мира (безударный-ударный-безударный)</option>
+      <option value="anapest">Анапест Разум (безударный-безударный-ударный)</option>
+      <option value="monosyllabic">Односложное (моносиллаб)</option>
+    </select>
+    <div id="meterAnalysis" style="margin-top:10px;min-height:60px;max-height:260px;overflow-y:auto;background:var(--soft);padding:10px;border-radius:8px"></div>
+  </div>
+
+  <table id="results">
+    <thead>
+      <tr><th>Строка</th><th>Сумма</th><th>Добавить</th><th>Итог знания</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="footer">
+    Стволовая регенерация свет<br>
+    Абсолютное тотальное возвращение к совершенной форме человека Христа<br>
+    Раскрытие высшего потенциала богочеловека на Земле. ОМ
+  </div>
+
+</div>
+
+<script>
+/* ===========================
+   1) НОВАЯ ЧИСЛОВАЯ ТАБЛИЦА РУССКИХ БУКВ (обновленная)
+   =========================== */
+const letter_values = {
+  'А': 7, 'Б': 6, 'В': 9, 'Г': 6, 'Д': 4, 'Е': 7, 'Ё': 8, 'Ж': 4, 'З': 2,
+  'И': 6, 'Й': 2, 'К': 8, 'Л': 5, 'М': 6, 'Н': 8, 'О': 1, 'П': 7, 'Р': 5,
+  'С': 2, 'Т': 1, 'У': 1, 'Ф': 9, 'Х': 3, 'Ц': 4, 'Ч': 9, 'Ш': 4, 'Щ': 5,
+  'Ъ': 3, 'Ы': 2, 'Ь': 1, 'Э': 9, 'Ю': 7, 'Я': 5
+};
+
+/* ===========================
+   2) СЛОВАРЬ (смешанный формат):
+      wordDatabase[word] = number
+      или { value, meter, stress, syllables }
+   =========================== */
+let wordDatabase = {};
+
+/* ===========================
+   3) АНАГРАММЫ: пул для режима "Анаграмма генетики включена выбирающими сердце"
+   =========================== */
+let anagramPoolWords = [];
+let anagramPoolSource = "";
+
+/* ===========================
+   4) ИНДЕКСЫ ДЛЯ ПОДСКАЗОК
+   =========================== */
+let remainderIndex = null; // слова по остатку mod 37
+let valueIndex = null;     // слова по точному значению
+
+/* ===========================
+   5) УТИЛИТЫ ДЛЯ СЛОВАРЯ
+   =========================== */
+function getEntryValue(entry){
+  if (entry === null || entry === undefined) return 0;
+  if (typeof entry === 'number') return entry;
+  if (typeof entry === 'object' && Number.isFinite(entry.value)) return entry.value;
+  return 0;
+}
+function getEntryMeter(entry){
+  if (entry && typeof entry === 'object' && entry.meter) return entry.meter;
+  return null;
+}
+
+/* ===========================
+   6) БАЗОВЫЙ ПОДСЧЕТ ЗНАЧЕНИЯ СЛОВА ПО БУКВАМ
+   =========================== */
+function calculateWordValueRussian(word){
+  return [...word.toUpperCase()].reduce((sum, ch) => sum + (letter_values[ch] || 0), 0);
+}
+function calculateWordValue(word){
+  const key = (word || "").toLowerCase();
+  const entry = wordDatabase[key];
+  if (entry !== undefined) return getEntryValue(entry);
+  return calculateWordValueRussian(word);
+}
+
+/* ===========================
+   7) СОХРАНЕНИЕ / ЗАГРУЗКА
+   =========================== */
+function saveDatabase(){
+  localStorage.setItem('wordDatabase', JSON.stringify(wordDatabase));
+}
+function loadDatabase(){
+  const saved = localStorage.getItem('wordDatabase');
+  if (saved){
+    try { wordDatabase = JSON.parse(saved) || {}; }
+    catch { wordDatabase = {}; }
+  } else {
+    // Начальные слова для словаря с новыми значениями
+    const fallback = [
+      "я","есть","не","знаю","кто","зачем","должен","знать",
+      "любовь","тишина","радость","свет","душа","бог","смысл",
+      "свобода","выбор","сила","тело","путь","мысль","воля","сердце","разум","дух","покой"
+    ];
+    fallback.forEach(w => wordDatabase[w] = calculateWordValueRussian(w));
+    saveDatabase();
+  }
+}
+
+/* ===========================
+   8) УДАРЕНИЯ -> МЕТР -> ЗАПИСЬ В СЛОВАРЬ КАК ОБЪЕКТ
+   =========================== */
+function countVowels(word){
+  return (word.toLowerCase().match(/[аеёиоуыэюя]/g) || []).length;
+}
+function getStressPosition(wordWithStress){
+  const chars = Array.from(wordWithStress.normalize('NFD'));
+  let vowelCount = 0;
+  const vowelRegex = /[аеёиоуыэюя]/i;
+  for (let i=0;i<chars.length;i++){
+    if (vowelRegex.test(chars[i])){
+      vowelCount++;
+      if (i+1 < chars.length && chars[i+1].charCodeAt(0) === 0x0301){
+        return vowelCount;
+      }
+    }
+  }
+  return null;
+}
+function determineMeter(stress, syllables){
+  if (!syllables || syllables <= 0) return "complex";
+  if (syllables === 1) return "monosyllabic";
+  if (syllables === 2) return stress === 1 ? "trochee" : "iamb";
+  if (syllables === 3){
+    if (stress === 1) return "dactyl";
+    if (stress === 2) return "amphibrach";
+    if (stress === 3) return "anapest";
+  }
+  return "complex";
+}
+function addWordsWithStressFromInput(text){
+  const words = text.match(/[А-Яа-яЁё\u0301]+/g) || [];
+  let added = 0;
+
+  for (const w of words){
+    if (!w.normalize('NFD').includes('\u0301')) continue;
+
+    const normalForm = w.normalize('NFC').replace(/\u0301/g,'');
+    const key = normalForm.toLowerCase();
+    if (key.length < 2) continue;
+
+    if (wordDatabase[key] && typeof wordDatabase[key] === 'object') continue;
+
+    const stressPos = getStressPosition(w);
+    const syllables = countVowels(normalForm);
+    if (!stressPos || !syllables) continue;
+
+    const value = calculateWordValueRussian(normalForm);
+    const meter = determineMeter(stressPos, syllables);
+
+    wordDatabase[key] = { value, meter, stress: stressPos, syllables };
+    added++;
+  }
+
+  if (added > 0) saveDatabase();
+  return added;
+}
+
+/* ===========================
+   9) ТЕКУЩАЯ СТРОКА / ВЕСЬ ТЕКСТ
+   =========================== */
+function getCurrentLine(textarea){
+  const text = textarea.value;
+  const pos = textarea.selectionStart;
+  const start = text.lastIndexOf('\n', pos - 1) + 1;
+  const end = text.indexOf('\n', pos);
+  return text.slice(start, end === -1 ? text.length : end);
+}
+function getCalcTargetText(){
+  const ta = document.getElementById('inputText');
+  const mode = document.querySelector("input[name='calcMode']:checked").value;
+  return mode === 'line' ? getCurrentLine(ta) : ta.value;
+}
+
+/* ===========================
+   10) АНАГРАММЫ (порядок как в словаре)
+   =========================== */
+function countLetters(str){
+  const clean = (str || "").toLowerCase().replace(/[^а-яё]/g,'');
+  const counts = {};
+  for (let ch of clean) counts[ch] = (counts[ch] || 0) + 1;
+  return counts;
+}
+function canForm(word, pool){
+  const wc = countLetters(word);
+  for (let ch in wc){
+    if ((pool[ch] || 0) < wc[ch]) return false;
+  }
+  return true;
+}
+
+function findAnagrams(){
+  const phrase = document.getElementById('inputText').value.trim();
+  if (!phrase){ alert('Введите фразу'); return; }
+
+  addWordsWithStressFromInput(phrase);
+  const pool = countLetters(phrase);
+
+  const found = [];
+  for (const w of Object.keys(wordDatabase)){
+    if (w.length >= 2 && canForm(w, pool)) found.push(w);
+  }
+
+  anagramPoolWords = found.slice();
+  anagramPoolSource = phrase;
+
+  const out = document.getElementById('anagramOutput');
+  out.innerHTML = '';
+
+  if (found.length === 0){
+    out.innerHTML = '<p>Нет подходящих слов.</p>';
+    document.getElementById('copyAnagramsBtn').disabled = true;
+  } else {
+    found.forEach(w => {
+      const val = getEntryValue(wordDatabase[w]);
+      const span = document.createElement('span');
+      span.className = 'word-tag';
+      span.textContent = `${w} (${val})`;
+      out.appendChild(span);
+    });
+    document.getElementById('copyAnagramsBtn').disabled = false;
+  }
+
+  updateInfoAndSuggestions();
+}
+
+function copyAnagrams(){
+  const phrase = document.getElementById('inputText').value.trim();
+  if (!phrase) return;
+  const pool = countLetters(phrase);
+
+  const found = [];
+  for (const w of Object.keys(wordDatabase)){
+    if (w.length >= 2 && canForm(w, pool)) found.push(`${w} (${getEntryValue(wordDatabase[w])})`);
+  }
+
+  const text = found.join('\n');
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+  alert('Анаграммы с числами скопированы!');
+}
+
+/* ===========================
+   11) ПОДСКАЗКИ:
+       - порядок как в словаре
+       - показываем цели до 37 / 74 / 111 (и т.д. 2-3 секции)
+       - сначала точные значения (например 13, 50), затем fallback по mod 37
+   =========================== */
+function getSuggestionCandidateWords(){
+  const anMode = document.getElementById('anagramModeSwitch').checked;
+  if (!anMode) return Object.keys(wordDatabase);
+  if (!anagramPoolWords || anagramPoolWords.length === 0) return [];
+  return anagramPoolWords;
+}
+
+function rebuildIndexes(selectedMeter=""){
+  const idx = Array.from({length:37},()=>[]);
+  const vIdx = Object.create(null);
+  const candidates = getSuggestionCandidateWords();
+
+  for (const w of candidates){
+    if (!w || w.length < 2) continue;
+    const entry = wordDatabase[w];
+    if (entry === undefined) continue;
+
+    if (selectedMeter){
+      const m = getEntryMeter(entry);
+      if (!m) continue;
+      if (selectedMeter === "monosyllabic"){
+        if (m !== "monosyllabic") continue;
+      } else {
+        if (m !== selectedMeter) continue;
+      }
+    }
+
+    const val = getEntryValue(entry);
+
+    const r = ((val % 37) + 37) % 37;
+    idx[r].push({w, val}); // порядок сохраняется
+
+    const k = String(val);
+    if (!vIdx[k]) vIdx[k] = [];
+    vIdx[k].push({w, val}); // порядок сохраняется
+  }
+
+  remainderIndex = idx;
+  valueIndex = vIdx;
+}
+
+function updatePoolInfoLine(){
+  const el = document.getElementById('poolInfo');
+  const anMode = document.getElementById('anagramModeSwitch').checked;
+  const meter = document.getElementById('meterType').value;
+
+  if (!anMode){
+    el.textContent = meter ? `Подсказки из словаря | Ритм: ${meter}` : `Подсказки из словаря`;
+    return;
+  }
+
+  if (!anagramPoolWords || anagramPoolWords.length === 0){
+    el.textContent = "Анаграмма генетики включена выбирающими сердце: нажми «Найти анаграммы Бога» для построения списка.";
+    return;
+  }
+
+  const src = (anagramPoolSource || "").replace(/\s+/g,' ').trim();
+  const short = src.length > 60 ? src.slice(0,60) + "…" : src;
+  el.textContent = meter
+    ? `Подсказки из анаграмм | Ритм: ${meter} | Источник: «${short}»`
+    : `Подсказки из анаграмм | Источник: «${short}»`;
+}
+
+function updateInfoAndSuggestions(){
+  const ta = document.getElementById('inputText');
+  const suggestionsDiv = document.getElementById('suggestions');
+
+  addWordsWithStressFromInput(ta.value);
+
+  const selectedMeter = document.getElementById('meterType').value;
+  rebuildIndexes(selectedMeter);
+  updatePoolInfoLine();
+
+  const value = getCalcTargetText();
+  const russianWords = value.match(/[А-Яа-яЁё]+/g) || [];
+  const totalSum = russianWords.reduce((sum, word) => sum + calculateWordValue(word), 0);
+
+  // цели: ближайшая кратность и ещё 2 следующих (37/74/111 от текущей суммы)
+  const rem = ((totalSum % 37) + 37) % 37;
+  let next = (totalSum === 0) ? 37 : (totalSum + (37 - rem));
+  if (rem === 0 && totalSum > 0) next = totalSum + 37; // если уже кратно — к следующей
+
+  const targets = [next, next + 37, next + 74];
+  const needs = targets.map(t => t - totalSum).filter(n => n > 0);
+
+  document.getElementById('currentSum').textContent = totalSum;
+  document.getElementById('neededRemainder').textContent = needs[0] || 0;
+
+  suggestionsDiv.innerHTML = '';
+  suggestionsDiv.style.display = 'none';
+
+  const anMode = document.getElementById('anagramModeSwitch').checked;
+  if (anMode && (!anagramPoolWords || anagramPoolWords.length === 0)){
+    suggestionsDiv.style.display = 'block';
+    const h = document.createElement('div');
+    h.className = 'suggestion-header';
+    h.textContent = 'Анаграмма генетики включена выбирающими сердце';
+    suggestionsDiv.appendChild(h);
+
+    const sh = document.createElement('div');
+    sh.className = 'suggestion-subheader';
+    sh.textContent = 'Нажми «Найти анаграммы Бога», чтобы построить список анаграмм из введённой фразы.';
+    suggestionsDiv.appendChild(sh);
+    return;
+  }
+
+  const makeSection = (need, targetTotal) => {
+    let list = (valueIndex && valueIndex[String(need)]) ? valueIndex[String(need)] : [];
+
+    if (!list.length){
+      const targetRem = ((need % 37) + 37) % 37;
+      list = (remainderIndex && remainderIndex[targetRem]) ? remainderIndex[targetRem] : [];
+    }
+    if (!list.length) return;
+
+    suggestionsDiv.style.display = 'block';
+
+    const h = document.createElement('div');
+    h.className = 'suggestion-header';
+    h.textContent = `${anMode ? "Анаграммы" : "Словарь"}: добавь ${need} → будет ${targetTotal}`;
+    suggestionsDiv.appendChild(h);
+
+    const sh = document.createElement('div');
+    sh.className = 'suggestion-subheader';
+    sh.textContent = `Вариантов: ${list.length}${selectedMeter ? " | фильтр по ритму активен" : ""}`;
+    suggestionsDiv.appendChild(sh);
+    
+    const renderItems = (arr) => {
+      arr.forEach(({w,val}) => {
+        const item = document.createElement('div');
+        item.className = 'suggestion-item';
+        item.textContent = `${w} (${val})`;
+        item.onclick = () => {
+          const cur = ta.value;
+          const sep = cur.trim().length ? (/\s$/.test(cur) ? "" : " ") : "";
+          ta.value = cur + sep + w;
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = ta.value.length;
+          updateInfoAndSuggestions();
+        };
+        suggestionsDiv.appendChild(item);
+      });
+    };
+
+    // Показываем все варианты (если их очень много — сначала 60 и кнопка "Показать все")
+    const initialCount = 60;
+    if (list.length > initialCount){
+      renderItems(list.slice(0, initialCount));
+
+      const more = document.createElement('div');
+      more.className = 'suggestion-item';
+      more.style.fontWeight = '700';
+      more.style.textAlign = 'center';
+      more.textContent = `Показать все варианты (${list.length})`;
+      more.onclick = () => {
+        more.remove();
+        renderItems(list.slice(initialCount));
+      };
+      suggestionsDiv.appendChild(more);
+    } else {
+      renderItems(list);
+    }
+  };
+
+  for (let i = 0; i < needs.length; i++){
+    makeSection(needs[i], targets[i]);
+  }
+
+  analyzeMeter();
+}
+
+/* ===========================
+   12) ТАБЛИЦА ПО СТРОКАМ (до ближайшей кратности)
+   =========================== */
+function calculateAll(){
+  updateInfoAndSuggestions();
+  const input = document.getElementById('inputText').value;
+  const lines = input.split('\n');
+  const tbody = document.querySelector('#results tbody');
+  tbody.innerHTML = '';
+
+  lines.forEach(line => {
+    const russianWords = line.match(/[А-Яа-яЁё]+/g) || [];
+    const total = russianWords.reduce((sum, word) => sum + calculateWordValue(word), 0);
+
+    const r = ((total % 37) + 37) % 37;
+    const add = total === 0 ? 0 : (r === 0 ? 37 : (37 - r));
+    const result = total + add;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${line}</td><td>${total}</td><td>${add}</td><td>${result}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ===========================
+   13) ЭКСПОРТ / ИМПОРТ / ОЧИСТКА
+   =========================== */
+function exportDatabase(){
+  const blob = new Blob([JSON.stringify(wordDatabase, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'harmony_1937_database.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  alert("База экспортирована!");
+}
+function importDatabase(){
+  const f = document.createElement('input');
+  f.type = 'file';
+  f.accept = '.json';
+  f.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const data = JSON.parse(ev.target.result);
+        if (data && typeof data === 'object'){
+          Object.assign(wordDatabase, data);
+          saveDatabase();
+          updateInfoAndSuggestions();
+          alert("База импортирована!");
+        }
+      } catch {
+        alert("Ошибка импорта JSON.");
+      }
+    };
+    reader.readAsText(file);
+  };
+  f.click();
+}
+function clearDatabase(){
+  if (!confirm('Тихо очистить словарь?')) return;
+  wordDatabase = {};
+  saveDatabase();
+  anagramPoolWords = [];
+  anagramPoolSource = "";
+  document.getElementById('anagramOutput').innerHTML = '';
+  document.getElementById('copyAnagramsBtn').disabled = true;
+  updateInfoAndSuggestions();
+}
+
+/* ===========================
+   14) АНАЛИЗ РИТМА (инфо)
+   =========================== */
+function analyzeMeter(){
+  const meterType = document.getElementById('meterType').value;
+  const text = document.getElementById('inputText').value.trim();
+  const box = document.getElementById('meterAnalysis');
+  if (!meterType || !text){
+    box.innerHTML = "";
+    return;
+  }
+
+  const candidates = getSuggestionCandidateWords();
+  let withMeter = 0;
+  for (const w of candidates){
+    const m = getEntryMeter(wordDatabase[w]);
+    if (m) withMeter++;
+  }
+
+  box.innerHTML =
+    `Ритм выбран: <b>${meterType}</b>.<br>`+
+    `Подсказки будут показаны только для слов, которые занесены в словарь как ударные (имеют meter).<br>`+
+    `Сейчас в выбранном источнике слов с meter: <b>${withMeter}</b>.`;
+}
+
+/* ===========================
+   15) ТЕМА + РЕЖИМ АНАГРАММ
+   =========================== */
+document.getElementById("themeSwitch").addEventListener("change", e => {
+  document.body.classList.toggle("night", e.target.checked);
+  localStorage.setItem("theme_night", String(e.target.checked));
+});
+
+document.getElementById("anagramModeSwitch").addEventListener("change", e => {
+  localStorage.setItem("anagram_mode", String(e.target.checked));
+  updateInfoAndSuggestions();
+});
+
+/* ===========================
+   16) СОБЫТИЯ
+   =========================== */
+document.getElementById('inputText').addEventListener('input', () => {
+  clearTimeout(window._deb);
+  window._deb = setTimeout(updateInfoAndSuggestions, 250);
+});
+document.querySelectorAll("input[name='calcMode']").forEach(r => r.addEventListener('change', updateInfoAndSuggestions));
+document.getElementById('meterType').addEventListener('change', () => { updateInfoAndSuggestions(); });
+
+/* ===========================
+   17) СТАРТ
+   =========================== */
+(function init(){
+  loadDatabase();
+
+  const night = localStorage.getItem("theme_night") === "true";
+  document.getElementById("themeSwitch").checked = night;
+  document.body.classList.toggle("night", night);
+
+  const anMode = localStorage.getItem("anagram_mode") === "true";
+  document.getElementById("anagramModeSwitch").checked = anMode;
+
+  updateInfoAndSuggestions();
+})();
+</script>
+</body>
+</html>
